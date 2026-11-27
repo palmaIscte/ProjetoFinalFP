@@ -15,15 +15,15 @@ def menu_cofre(input_username, notas):
     while True:   
         try:
             selecao2 = int(input(f"""
-    ========================================
-           PYVAULT: COFRE DIGITAL CLI
-    ========================================
-    --- Área autenticada {input_username} ---
-    1. Criar Nova Nota Secreta
-    2. Listar e Decifrar Notas
-    3. Terminar Sessão (Logout)
-    ========================================
-    -> Escolha uma opção: """))
+========================================
+       PYVAULT: COFRE DIGITAL CLI
+========================================
+--- Área autenticada {input_username} ---
+ 1. Criar Nova Nota Secreta
+ 2. Listar e Decifrar Notas
+ 3. Terminar Sessão (Logout)
+========================================
+-> Escolha uma opção: """))
         except ValueError:
             print("\nOpção inválida! Por favor escreva um número.")
             continue
