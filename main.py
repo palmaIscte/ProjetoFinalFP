@@ -9,7 +9,7 @@ def carregar_json(nome):
 
 def guardar_json(nome, dados):
     with open(nome, "w") as ficheiro:
-        json.dump(dados, ficheiro)
+        json.dump(dados, ficheiro, indent=4)
 
 def menu_cofre(input_username, cofre):
     while True:   
