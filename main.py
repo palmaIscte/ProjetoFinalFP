@@ -11,7 +11,7 @@ def guardar_json(nome, dados):
     with open(nome, "w") as ficheiro:
         json.dump(dados, ficheiro)
 
-def menu_cofre(input_username, notas):
+def menu_cofre(input_username, cofre):
     while True:   
         try:
             selecao2 = int(input(f"""
@@ -32,8 +32,8 @@ def menu_cofre(input_username, notas):
             print("\n--- Criar Nova Nota ---")
             titulo = input("Título da nota: ")
             conteudo = input("Conteúdo da nota: ")
-            notas.setdefault(input_username, {})[titulo] = conteudo
-            guardar_json("notas.json", notas)
+            cofre.setdefault(input_username, {})[titulo] = conteudo
+            guardar_json("cofre.json", cofre)
             print("Nota criada e cifrada com sucesso!")
             
             input("\nPressione ENTER para voltar ao menu do cofre...")
@@ -41,8 +41,8 @@ def menu_cofre(input_username, notas):
             
         elif selecao2 == 2:
             print("\n--- As minhas notas ---")
-            if notas.get(input_username, {}):
-                for titulo, conteudo in notas.get(input_username, {}).items():
+            if cofre.get(input_username, {}):
+                for titulo, conteudo in cofre.get(input_username, {}).items():
                     print(f"Título: {titulo}\nConteúdo: {conteudo}\n")
             else:
                 print("Não existem notas secretas.")
@@ -58,7 +58,7 @@ def menu_cofre(input_username, notas):
 
 
 utilizadores = carregar_json("cofre.json")
-notas = carregar_json("notas.json")
+cofre = carregar_json("cofre.json")
 contErradas = 0
 
 while True:
@@ -97,7 +97,7 @@ while True:
             if input_username in utilizadores and utilizadores[input_username] == input_palavra_passe:
                 print(f"\nBem-vindo, {input_username}!")
                 contErradas = 0
-                menu_cofre(input_username, notas) 
+                menu_cofre(input_username, cofre) 
                 break
                 
 
